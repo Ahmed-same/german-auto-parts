@@ -1,7 +1,21 @@
 const $ = s => document.querySelector(s);
 const egp = n => n.toLocaleString("en-EG") + " EGP";
+const IMG_RULES = [
+  [/spark|ignition/i,"engine-b"],[/oil pump|timing/i,"engine-a"],
+  [/brake pad|wear sensor/i,"brakes-b"],[/disc|caliper/i,"brakes-a"],
+  [/shock|strut|coil spring|compressor/i,"suspension-a"],[/arm|joint|sway/i,"suspension-b"],
+  [/oil filter/i,"filters-b"],[/filter/i,"filters-a"],
+  [/battery/i,"electrical-b"],[/alternator|starter|motor/i,"electrical-a"],
+  [/clutch/i,"transmission-a"],[/flywheel|cv joint|gear|differential/i,"transmission-b"],
+  [/radiator|fan|tank/i,"cooling-a"],[/water pump|thermostat|coolant/i,"cooling-b"],
+  [/headlight|fog|tail/i,"body-a"],[/mirror|bumper|grille|handle/i,"body-b"]
+];
 const seen = {};
-PRODUCTS.forEach(p => { seen[p.cat] = (seen[p.cat] || 0) + 1; p.img = `img/${p.cat}-${seen[p.cat] % 2 ? "a" : "b"}.jpg`; });
+PRODUCTS.forEach(p => {
+  seen[p.cat] = (seen[p.cat] || 0) + 1;
+  const hit = IMG_RULES.find(([re, f]) => f.startsWith(p.cat) && re.test(p.name));
+  p.img = `img/${hit ? hit[1] : p.cat + (seen[p.cat] % 2 ? "-a" : "-b")}.jpg`;
+});
 const LS_KEY = "bavaria_cart";
 const SHIP_FREE_OVER = 2000, SHIP_COST = 120;
 
