@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bavaria Parts — genuine parts for German cars</title>
+  <meta name="description" content="Bavaria Parts is a demo auto-parts store: 55 parts for BMW, Mercedes-Benz, Audi, Volkswagen and Porsche.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2 3.4 5.1L12 12 8.6 9.1 12 4zm-5.2 6.9L12 13l5.2-2.1L14.6 16H9.4l-2.6-5.1z"/></svg>
+        </span>
+        <span class="brand-name">Bavaria Parts</span>
+      </a>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search parts, brands or part numbers…" aria-label="Search parts">
+      </div>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.8h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="9.5" cy="20" r="1.6"/><circle cx="18.5" cy="20" r="1.6"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <p class="eyebrow">OEM quality · Cairo delivery</p>
+      <h1>Genuine parts for<br><em>German</em> engineering.</h1>
+      <p class="hero-sub">55 parts in stock for BMW, Mercedes-Benz, Audi, Volkswagen and Porsche — every one with its OEM reference.</p>
+      <div class="hero-stats">
+        <div><strong>55</strong><span>parts</span></div>
+        <div><strong>5</strong><span>brands</span></div>
+        <div><strong>8</strong><span>categories</span></div>
+        <div><strong>24h</strong><span>Cairo delivery</span></div>
+      </div>
+    </section>
+
+    <div class="brand-pills" id="brandPills" role="group" aria-label="Filter by brand"></div>
+
+    <div class="shop-layout">
+      <aside class="cat-sidebar" id="catSidebar" aria-label="Categories"></aside>
+      <section class="shop">
+        <div class="shop-bar">
+          <span id="countLabel"></span>
+          <select id="sortSel" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="emptyState" hidden>No parts match your search. Try another keyword or brand.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2 3.4 5.1L12 12 8.6 9.1 12 4zm-5.2 6.9L12 13l5.2-2.1L14.6 16H9.4l-2.6-5.1z"/></svg></span> Bavaria Parts</span>
+      <p>Demo store. Bavaria Parts is fictional; products, prices and OEM references are sample data.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" hidden>
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button class="icon-x" id="closeCart" aria-label="Close cart">×</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="sum-row"><span>Subtotal</span><strong id="subTotal">0 EGP</strong></div>
+      <div class="sum-row"><span>Delivery (Cairo)</span><strong id="shipLabel"></strong></div>
+      <div class="sum-row total"><span>Total</span><strong id="grandTotal">0 EGP</strong></div>
+      <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+      <button class="icon-x" data-close aria-label="Close">×</button>
+      <div id="coStep">
+        <h2 id="coTitle">Checkout</h2>
+        <form id="coForm" class="co-form">
+          <input type="text" id="coName" placeholder="Full name" required>
+          <input type="tel" id="coPhone" placeholder="Phone number" required>
+          <input type="text" id="coAddress" placeholder="Delivery address (Cairo)" required>
+          <div class="pay-row" role="radiogroup" aria-label="Payment method">
+            <label><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
+            <label><input type="radio" name="pay" value="Card on delivery"> Card on delivery</label>
+          </div>
+          <div class="sum-row total"><span>Total</span><strong id="coTotal"></strong></div>
+          <button type="submit" class="checkout-btn">Place order</button>
+        </form>
+      </div>
+      <div id="coDone" hidden>
+        <div class="done-check">✓</div>
+        <h2>Order placed</h2>
+        <p class="done-sub" id="coDoneSub"></p>
+        <p class="done-ref">Order number <strong id="coRef"></strong></p>
+        <button class="checkout-btn" data-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
