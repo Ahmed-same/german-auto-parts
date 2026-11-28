@@ -1,6 +1,11 @@
 const $ = s => document.querySelector(s);
 const egp = n => n.toLocaleString("en-EG") + " EGP";
 const IMG_RULES = [
+  [/turbo/i,"engine-turbo"],[/sensor|serpentine/i,"engine-sensor"],
+  [/caliper/i,"brakes-caliper"],[/fluid/i,"brakes-fluid"],[/parking brake cable/i,"brakes-cable"],
+  [/ball joint|sway/i,"suspension-ball"],[/cabin/i,"filters-cabin"],[/starter/i,"electrical-starter"],
+  [/gearbox oil/i,"transmission-oil"],[/shifter cable/i,"transmission-cable"],
+  [/coolant \(|g13/i,"cooling-coolant"],[/fan/i,"cooling-fan"],[/tail/i,"body-tail"],
   [/spark|ignition/i,"engine-b"],[/oil pump|timing/i,"engine-a"],
   [/brake pad|wear sensor/i,"brakes-b"],[/disc|caliper/i,"brakes-a"],
   [/shock|strut|coil spring|compressor/i,"suspension-a"],[/arm|joint|sway/i,"suspension-b"],
