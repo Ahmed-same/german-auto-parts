@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s);
 const egp = n => n.toLocaleString("en-EG") + " EGP";
-const icon = cp => `https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/${cp}.png`;
+const seen = {};
+PRODUCTS.forEach(p => { seen[p.cat] = (seen[p.cat] || 0) + 1; p.img = `img/${p.cat}-${seen[p.cat] % 2 ? "a" : "b"}.jpg`; });
 const LS_KEY = "bavaria_cart";
 const SHIP_FREE_OVER = 2000, SHIP_COST = 120;
 
@@ -55,7 +56,7 @@ function render(){
   $("#emptyState").hidden = list.length > 0;
   $("#grid").innerHTML = list.map(p => `
     <article class="card rev in">
-      <div class="ic"><img src="${icon(p.icon)}" alt="" loading="lazy"></div>
+      <div class="ic"><img src="${p.img}" alt="${p.name}" width="360" height="360" loading="lazy"></div>
       <span class="brand-tag">${p.brand}</span>
       <h3>${p.name}</h3>
       <div class="meta">${p.part}<span class="oem">${p.oem}</span></div>
@@ -81,9 +82,9 @@ function catCounts(){
 }
 const counts = catCounts();
 $("#catSidebar").innerHTML =
-  `<button class="cat-btn active" data-c="all"><img src="${icon("1f9f0")}" alt="">All parts<span class="n">${counts.all}</span></button>` +
+  `<button class="cat-btn active" data-c="all">All parts<span class="n">${counts.all}</span></button>` +
   CATEGORIES.map(c =>
-    `<button class="cat-btn" data-c="${c.id}"><img src="${icon(c.icon)}" alt="">${c.name}<span class="n">${counts[c.id]}</span></button>`).join("");
+    `<button class="cat-btn" data-c="${c.id}"><img src="img/${c.id}-a.jpg" alt="">${c.name}<span class="n">${counts[c.id]}</span></button>`).join("");
 $("#catSidebar").addEventListener("click", e => {
   const b = e.target.closest(".cat-btn"); if (!b) return;
   state.cat = b.dataset.c;
@@ -107,7 +108,7 @@ function openCart(){
   const rows = PRODUCTS.filter(p => c[p.part]);
   $("#cartItems").innerHTML = rows.length ? rows.map(p => `
     <div class="cart-row">
-      <div class="ci"><img src="${icon(p.icon)}" alt=""></div>
+      <div class="ci"><img src="${p.img}" alt=""></div>
       <div><div class="cn">${p.name}</div><div class="cp">${p.part} · ${egp(p.price)}</div></div>
       <div class="qty">
         <button data-part="${p.part}" data-d="-1">−</button>
